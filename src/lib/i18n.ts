@@ -46,7 +46,7 @@ const dictionaries = {
       contact: "聯絡我們",
     },
     footer: {
-      sitemap: "網站地圖",
+      sitemap: "關於 Dobby AI",
       contact: "聯絡資訊",
       legal: "法律",
       privacy: "隱私權政策",
@@ -108,7 +108,7 @@ const dictionaries = {
       contact: "Contact",
     },
     footer: {
-      sitemap: "Sitemap",
+      sitemap: "About Dobby AI",
       contact: "Contact",
       legal: "Legal",
       privacy: "Privacy policy",
