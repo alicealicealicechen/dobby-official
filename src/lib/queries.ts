@@ -79,6 +79,29 @@ export const postsByCategoryQuery = groq`
 `;
 
 
+const JOB_FIELDS = groq`
+  title,
+  "slug": slug.current,
+  details,
+  "image": select(defined(image.asset) => {"src": image.asset->url, "alt": coalesce(image.alt, "")}),
+  body[]{ ..., _type == "image" => { ..., "url": asset->url } },
+  applyUrl,
+  ${SEO}
+`;
+
+/** Jobs with no order sort after the numbered ones, newest first. */
+export const jobsQuery = groq`
+  *[_type == "job" && language == $locale && defined(slug.current)] | order(coalesce(order, 9999) asc, _createdAt desc){
+    ${JOB_FIELDS}
+  }
+`;
+
+export const jobQuery = groq`
+  *[_type == "job" && slug.current == $slug && language == $locale][0]{
+    ${JOB_FIELDS}
+  }
+`;
+
 export const homePageQuery = groq`
   *[_type == "homePage" && language == $locale][0]{
     "hero": {

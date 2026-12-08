@@ -38,11 +38,12 @@ export function path(locale: Locale, to = "/"): string {
 
 const dictionaries = {
   zh: {
-    nav: { home: "首頁", product: "產品", blog: "產品指南", contact: "聯絡我們" },
+    nav: { home: "首頁", product: "產品", blog: "產品指南", careers: "人才招募", contact: "聯絡我們" },
     breadcrumb: {
       home: "首頁",
       product: "產品 / 服務",
       blog: "產品指南",
+      careers: "人才招募",
       contact: "聯絡我們",
     },
     footer: {
@@ -72,6 +73,15 @@ const dictionaries = {
       author: "作者",
       postCount: (n: number) => `共 ${n} 篇文章`,
       allPosts: "← 查看所有文章",
+    },
+    careers: {
+      eyebrow: "我們正在徵才",
+      title: "加入我們的團隊",
+      lede: "隨著 Dobby AI 持續成長，我們正在尋找能一起打造品牌、壯大團隊並支援日常營運的夥伴。",
+      viewMore: "查看更多",
+      empty: "目前沒有開放中的職缺。",
+      apply: "立即應徵",
+      all: "← 查看所有職缺",
     },
     contact: {
       title: "聯絡我們",
@@ -104,11 +114,12 @@ const dictionaries = {
   },
 
   en: {
-    nav: { home: "Home", product: "Product", blog: "Product Guide", contact: "Contact" },
+    nav: { home: "Home", product: "Product", blog: "Product Guide", careers: "Careers", contact: "Contact" },
     breadcrumb: {
       home: "Home",
       product: "Product",
       blog: "Product Guide",
+      careers: "Careers",
       contact: "Contact",
     },
     footer: {
@@ -138,6 +149,15 @@ const dictionaries = {
       author: "Author",
       postCount: (n: number) => `${n} article${n === 1 ? "" : "s"}`,
       allPosts: "← All articles",
+    },
+    careers: {
+      eyebrow: "We Are Hiring",
+      title: "Join Our Team",
+      lede: "As Dobby AI continues to grow, we're looking for people who can help us build our brand, strengthen our team, and support our day-to-day operations.",
+      viewMore: "View more",
+      empty: "There are no open positions right now.",
+      apply: "Apply now",
+      all: "← All open positions",
     },
     contact: {
       title: "Contact us",
@@ -185,6 +205,7 @@ export function getNav(locale: Locale): NavItem[] {
     { key: "home", label: nav.home, href: path(locale) },
     { key: "product", label: nav.product, href: path(locale, "/product") },
     { key: "blog", label: nav.blog, href: path(locale, "/product-guide") },
+    { key: "careers", label: nav.careers, href: path(locale, "/careers") },
     { key: "contact", label: nav.contact, href: path(locale, "/contact") },
   ];
 }

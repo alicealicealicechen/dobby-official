@@ -63,7 +63,7 @@ export default function Header({
           </Link>
 
           <div className="flex items-center gap-4 sm:gap-9">
-            <nav className="flex flex-wrap items-center gap-4 sm:gap-7">
+            <nav className="flex flex-wrap items-center gap-x-4 gap-y-1 sm:gap-x-7">
               {nav.map((item) => {
                 const isActive = item.key === active;
                 return (

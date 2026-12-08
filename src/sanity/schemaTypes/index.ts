@@ -112,6 +112,52 @@ export const blogCategory = {
   preview: { select: { title: "title", subtitle: "language" } },
 };
 
+/** Rich text shared by posts and job openings. */
+const articleBody = {
+  name: "body",
+  type: "array",
+  title: "Body",
+  description:
+    "H2 subheadings become the article table of contents automatically. Paragraphs, lists, bold, links, images and quotes are all available.",
+  of: [
+    {
+      type: "block",
+      styles: [
+        { title: "Normal text", value: "normal" },
+        { title: "Subheading H2", value: "h2" },
+        { title: "Subheading H3", value: "h3" },
+        { title: "Quote", value: "blockquote" },
+      ],
+      lists: [
+        { title: "Bulleted", value: "bullet" },
+        { title: "Numbered", value: "number" },
+      ],
+      marks: {
+        decorators: [
+          { title: "Bold", value: "strong" },
+          { title: "Italic", value: "em" },
+          { title: "Code", value: "code" },
+        ],
+        annotations: [
+          {
+            name: "link",
+            type: "object",
+            title: "Link",
+            fields: [{ name: "href", type: "url", title: "URL" }],
+          },
+        ],
+      },
+    },
+    {
+      type: "image",
+      fields: [
+        { name: "alt", type: "string", title: "Alt text" },
+        { name: "caption", type: "string", title: "Caption" },
+      ],
+    },
+  ],
+};
+
 export const post = {
   name: "post",
   title: "Post",
@@ -135,53 +181,46 @@ export const post = {
       title: "Main image",
       fields: [{ name: "alt", type: "string", title: "Alt text" }],
     },
-    {
-      name: "body",
-      type: "array",
-      title: "Body",
-      description:
-        "H2 subheadings become the article table of contents automatically. Paragraphs, lists, bold, links, images and quotes are all available.",
-      of: [
-        {
-          type: "block",
-          styles: [
-            { title: "Normal text", value: "normal" },
-            { title: "Subheading H2", value: "h2" },
-            { title: "Subheading H3", value: "h3" },
-            { title: "Quote", value: "blockquote" },
-          ],
-          lists: [
-            { title: "Bulleted", value: "bullet" },
-            { title: "Numbered", value: "number" },
-          ],
-          marks: {
-            decorators: [
-              { title: "Bold", value: "strong" },
-              { title: "Italic", value: "em" },
-              { title: "Code", value: "code" },
-            ],
-            annotations: [
-              {
-                name: "link",
-                type: "object",
-                title: "Link",
-                fields: [{ name: "href", type: "url", title: "URL" }],
-              },
-            ],
-          },
-        },
-        {
-          type: "image",
-          fields: [
-            { name: "alt", type: "string", title: "Alt text" },
-            { name: "caption", type: "string", title: "Caption" },
-          ],
-        },
-      ],
-    },
+    articleBody,
     { name: "seo", type: "seo", title: "SEO" },
   ],
   preview: { select: { title: "title", subtitle: "language" } },
+};
+
+export const job = {
+  name: "job",
+  title: "Job opening",
+  type: "document",
+  fields: [
+    language,
+    { name: "title", type: "string", title: "Job title" },
+    { name: "slug", type: "slug", title: "Slug", options: { source: "title" } },
+    {
+      name: "details",
+      type: "string",
+      title: "Details line",
+      description: "Shown under the job title, e.g. Taipei · Full-time.",
+    },
+    {
+      name: "image",
+      type: "image",
+      title: "Image",
+      fields: [{ name: "alt", type: "string", title: "Alt text" }],
+    },
+    articleBody,
+    {
+      name: "applyUrl",
+      type: "url",
+      title: "Apply link",
+      description:
+        "Where the Apply button goes: a web address, or mailto:name@example.com. Leave empty for no button.",
+      validation: (Rule: { uri: (o: object) => unknown }) =>
+        Rule.uri({ scheme: ["https", "http", "mailto"] }),
+    },
+    { name: "order", type: "number", title: "Order", description: "Lower numbers come first." },
+    { name: "seo", type: "seo", title: "SEO" },
+  ],
+  preview: { select: { title: "title", subtitle: "language", media: "image" } },
 };
 
 /* ------------------------------------------------------------------
@@ -448,6 +487,7 @@ export const schemaTypes = [
   faqItem,
   blogCategory,
   post,
+  job,
   homePage,
   productPage,
   siteSettings,

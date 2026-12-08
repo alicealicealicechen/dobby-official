@@ -17,7 +17,7 @@ import { parseBody } from "next-sanity/webhook";
  *   URL      https://<domain>/api/revalidate
  *   Dataset  production
  *   Trigger  Create, Update, Delete
- *   Filter   _type in ["post","blog-category","homePage","productPage","siteSettings"]
+ *   Filter   _type in ["post","blog-category","job","homePage","productPage","siteSettings"]
  *   Projection {"_type": _type}
  *   Secret   same value as SANITY_REVALIDATE_SECRET
  */
@@ -29,6 +29,7 @@ export const dynamic = "force-dynamic";
 const KNOWN_TAGS = new Set([
   "post",
   "blog-category",
+  "job",
   "homePage",
   "productPage",
   "siteSettings",

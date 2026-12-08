@@ -249,7 +249,7 @@ Sanity → API → Webhooks → Create:
 | URL | `https://<正式網域>/api/revalidate` |
 | Dataset | `production` |
 | Trigger | Create、Update、Delete |
-| Filter | `_type in ["post","blog-category","homePage","productPage","siteSettings"]` |
+| Filter | `_type in ["post","blog-category","job","homePage","productPage","siteSettings"]` |
 | Projection | `{"_type": _type}` |
 | Secret | 同 `SANITY_REVALIDATE_SECRET` |
 

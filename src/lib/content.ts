@@ -14,6 +14,8 @@ import { overlay, sanityFetch } from "./sanity";
 import {
   categoriesQuery,
   categoryQuery,
+  jobQuery,
+  jobsQuery,
   postQuery,
   postsByCategoryQuery,
   postsQuery,
@@ -86,6 +88,18 @@ export type Post = {
   mainImage?: { src: string; alt: string };
   body: PortableTextBlock[];
   seo?: Seo;
+};
+
+/** GROQ returns null for anything the editor left blank. */
+export type Job = {
+  title: string;
+  slug: string;
+  /** One line under the title, e.g. "Taipei · Full-time". */
+  details: string | null;
+  image: { src: string; alt: string } | null;
+  body: PortableTextBlock[] | null;
+  applyUrl: string | null;
+  seo: Seo | null;
 };
 
 export type SiteSettings = {
@@ -204,6 +218,15 @@ export async function getPostsByCategory(
   if (remote?.length) return remote;
   const posts = await getPosts(locale);
   return posts.filter((p) => p.category === slug);
+}
+
+/** No seed fallback: no documents means no openings. */
+export async function getJobs(locale: Locale): Promise<Job[]> {
+  return (await sanityFetch<Job[]>(jobsQuery, { locale }, ["job"])) ?? [];
+}
+
+export async function getJob(slug: string, locale: Locale): Promise<Job | null> {
+  return sanityFetch<Job>(jobQuery, { slug, locale }, ["job"]);
 }
 
 /**

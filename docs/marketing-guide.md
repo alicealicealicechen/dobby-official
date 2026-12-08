@@ -137,7 +137,8 @@ so the preview never shows you a card that leads nowhere.
 | Home page, Product page | preview **and** editor |
 | A single article | preview **and** editor |
 | A category page | preview **and** editor |
-| **The Product Guide index**, Contact | **preview only** |
+| A single job opening | preview **and** editor |
+| **The Product Guide index**, **Careers**, Contact | **preview only** |
 
 The Product Guide index is a list of articles rather than a document someone wrote, so
 there is nothing to open beside it. That is expected, not a fault — edit the
@@ -160,6 +161,7 @@ for in the other.
 | **Product page** | the Product / Services page |
 | **Post** | each Product Guide article |
 | **Category** | the Product Guide's category labels |
+| **Job opening** | each job on the Careers page |
 | **Site settings** | footer details, default share image, redirects |
 
 Navigation labels, page layout and button placement are **not** in the editor — those need an engineer. The editor owns the words and the pictures.
@@ -255,6 +257,27 @@ Which means: to put a section in the contents, make it an H2. To keep it out, us
 
 ---
 
+## Adding a job opening
+
+Click **Job opening** on the left, then **+**:
+
+| Field | Notes |
+|---|---|
+| **Language** | `zh` or `en`. Create one for each language, with the **same Slug** |
+| **Job title** | the headline |
+| **Slug** | the address: `dobbyai.co/en/careers/your-slug`. Lowercase English with hyphens |
+| **Details line** | one short line under the title, e.g. "Taipei · Full-time" |
+| **Image** | shown beside the job and as a banner on its page. Empty shows the Dobby logo in the list |
+| **Body** | the full job description. H2 headings become the contents list |
+| **Apply link** | a web address, or `mailto:` followed by an email address. Leave empty for no Apply button |
+| **Order** | a number. Lower comes first |
+
+Press **Publish**, and the job appears on the Careers page. To close a job, **Unpublish** it in both languages. With no jobs published, the page says there are no open positions.
+
+The heading and intro at the top of the Careers page need an engineer to change.
+
+---
+
 ## Editing the home page
 
 Fields are ordered the way the page is, top to bottom.
@@ -315,6 +338,7 @@ Check the size before uploading, or the image will look blurry or get cropped.
 | Where it's used | Upload at | Cropped? |
 |---|---|---|
 | **Main image** — on a Post | 2400 × 560 | **Cropped to a banner** — keep the subject centred |
+| **Image** — on a Job opening | 2400 × 1680 | **Cropped**, and to a wide banner on the job page — keep the subject centred |
 | **Images inside an article** | 1360 wide or more | No, aspect ratio preserved |
 | **Dark band · Image** — Home page | 2288 wide or more | No |
 | **Overview · Screenshot** — Product page | 2728 × 1532 (16:9) | No |

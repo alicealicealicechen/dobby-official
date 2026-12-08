@@ -56,6 +56,21 @@ const locations = {
           }
         : { locations: [] },
   }),
+  job: defineLocations({
+    select: { language: "language", slug: "slug.current", title: "title" },
+    resolve: (doc) =>
+      doc?.slug
+        ? {
+            locations: [
+              {
+                title: doc.title ?? "Job opening",
+                href: `/${doc.language ?? "zh"}/careers/${doc.slug}`,
+              },
+              { title: "Careers", href: `/${doc.language ?? "zh"}/careers` },
+            ],
+          }
+        : { locations: [] },
+  }),
   "blog-category": defineLocations({
     select: { language: "language", slug: "slug.current", title: "title" },
     resolve: (doc) =>
@@ -92,6 +107,10 @@ const mainDocuments = defineDocuments([
   {
     route: "/:locale/product-guide/:slug",
     filter: `_type == "post" && slug.current == $slug && language == $locale`,
+  },
+  {
+    route: "/:locale/careers/:slug",
+    filter: `_type == "job" && slug.current == $slug && language == $locale`,
   },
   {
     route: "/:locale/product",

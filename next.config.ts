@@ -53,6 +53,11 @@ const nextConfig: NextConfig = {
         destination: "/zh/product-guide/:path*",
         permanent: false,
       },
+      {
+        source: "/careers/:path*",
+        destination: "/zh/careers/:path*",
+        permanent: false,
+      },
       // The blog index was public before it became the Product Guide.
       { source: "/blog", destination: "/zh/product-guide", permanent: true },
       {
