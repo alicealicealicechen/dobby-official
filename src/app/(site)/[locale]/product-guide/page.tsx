@@ -22,7 +22,7 @@ export async function generateMetadata({
   return {
     title: t.title,
     description: t.lede,
-    alternates: { canonical: path(locale, "/blog") },
+    alternates: { canonical: path(locale, "/product-guide") },
   };
 }
 

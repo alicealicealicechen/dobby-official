@@ -25,7 +25,11 @@ export function organizationSchema(site: SiteSettings): Json {
   };
 }
 
-export function articleSchema(post: Post, site: SiteSettings): Json {
+export function articleSchema(
+  post: Post,
+  site: SiteSettings,
+  urlPath: string,
+): Json {
   return {
     "@context": "https://schema.org",
     "@type": "Article",
@@ -33,7 +37,7 @@ export function articleSchema(post: Post, site: SiteSettings): Json {
     description: post.excerpt,
     datePublished: post.publishedAt,
     dateModified: post.publishedAt,
-    ...(post.mainImage ? { image: `${site.url}${post.mainImage.src}` } : {}),
+    ...(post.mainImage ? { image: post.mainImage.src } : {}),
     author: {
       "@type": "Organization",
       name: site.authorName,
@@ -45,7 +49,7 @@ export function articleSchema(post: Post, site: SiteSettings): Json {
     },
     mainEntityOfPage: {
       "@type": "WebPage",
-      "@id": `${site.url}/blog/${post.slug}`,
+      "@id": `${site.url}${urlPath}`,
     },
   };
 }

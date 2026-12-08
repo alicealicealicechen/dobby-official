@@ -43,7 +43,7 @@ export async function generateMetadata({
     title: post.seo?.metaTitle ?? post.title,
     description: post.seo?.metaDescription ?? post.excerpt,
     alternates: {
-      canonical: post.seo?.canonicalUrl ?? path(locale, `/blog/${slug}`),
+      canonical: post.seo?.canonicalUrl ?? path(locale, `/product-guide/${slug}`),
     },
     robots: post.seo?.noIndex ? { index: false, follow: false } : undefined,
     openGraph: {
@@ -83,7 +83,7 @@ export default async function BlogPostPage({
         baseUrl={site.url}
         items={[
           { label: t.breadcrumb.home, href: path(locale) },
-          { label: t.breadcrumb.blog, href: path(locale, "/blog") },
+          { label: t.breadcrumb.blog, href: path(locale, "/product-guide") },
           { label: post.title },
         ]}
       />
@@ -92,7 +92,7 @@ export default async function BlogPostPage({
         <article className="mx-auto max-w-[1200px] px-6 sm:px-8 pt-8 pb-6">
           {category.slug && (
             <Link
-              href={path(locale, `/blog/category/${category.slug}`)}
+              href={path(locale, `/product-guide/category/${category.slug}`)}
               className="mb-3.5 inline-flex min-h-6 items-center text-[12.5px] font-semibold tracking-[0.03em]"
               style={{ color: category.color }}
             >
@@ -173,7 +173,7 @@ export default async function BlogPostPage({
                 return (
                   <Link
                     key={item.slug}
-                    href={path(locale, `/blog/${item.slug}`)}
+                    href={path(locale, `/product-guide/${item.slug}`)}
                     className="rounded-[14px] border border-line bg-card p-5"
                   >
                     <span
@@ -193,7 +193,7 @@ export default async function BlogPostPage({
         )}
       </main>
 
-      <JsonLd schema={articleSchema(post, site)} />
+      <JsonLd schema={articleSchema(post, site, path(locale, `/product-guide/${slug}`))} />
     </>
   );
 }

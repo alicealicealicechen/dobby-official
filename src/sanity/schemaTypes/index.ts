@@ -212,7 +212,7 @@ export const ctaLink = {
       options: {
         list: [
           { title: "Product", value: "/product" },
-          { title: "Blog", value: "/blog" },
+          { title: "Product Guide", value: "/product-guide" },
           { title: "Contact", value: "/contact" },
         ],
       },

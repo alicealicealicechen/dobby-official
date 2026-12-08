@@ -201,7 +201,7 @@ export default async function Home({
                 {cta.primary}
               </Button>
               {cta.secondary
-                // Blog is hidden; the CMS may still link to it.
+                // The blog became the Product Guide; skip CMS links still labelled for it.
                 .filter((link) => !link.to.startsWith("/blog"))
                 .map((link) => (
                 <Link

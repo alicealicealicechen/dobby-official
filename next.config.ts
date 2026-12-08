@@ -48,6 +48,18 @@ const nextConfig: NextConfig = {
       { source: "/", destination: "/zh", permanent: false },
       { source: "/product", destination: "/zh/product", permanent: false },
       { source: "/contact", destination: "/zh/contact", permanent: false },
+      {
+        source: "/product-guide/:path*",
+        destination: "/zh/product-guide/:path*",
+        permanent: false,
+      },
+      // The blog index was public before it became the Product Guide.
+      { source: "/blog", destination: "/zh/product-guide", permanent: true },
+      {
+        source: "/:locale(zh|en)/blog",
+        destination: "/:locale/product-guide",
+        permanent: true,
+      },
     ];
   },
 };

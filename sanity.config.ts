@@ -49,9 +49,9 @@ const locations = {
             locations: [
               {
                 title: doc.title ?? "Post",
-                href: `/${doc.language ?? "zh"}/blog/${doc.slug}`,
+                href: `/${doc.language ?? "zh"}/product-guide/${doc.slug}`,
               },
-              { title: "Blog index", href: `/${doc.language ?? "zh"}/blog` },
+              { title: "Product Guide index", href: `/${doc.language ?? "zh"}/product-guide` },
             ],
           }
         : { locations: [] },
@@ -64,7 +64,7 @@ const locations = {
             locations: [
               {
                 title: doc.title ?? "Category",
-                href: `/${doc.language ?? "zh"}/blog/category/${doc.slug}`,
+                href: `/${doc.language ?? "zh"}/product-guide/category/${doc.slug}`,
               },
             ],
           }
@@ -86,11 +86,11 @@ const locations = {
  */
 const mainDocuments = defineDocuments([
   {
-    route: "/:locale/blog/category/:slug",
+    route: "/:locale/product-guide/category/:slug",
     filter: `_type == "blog-category" && slug.current == $slug && language == $locale`,
   },
   {
-    route: "/:locale/blog/:slug",
+    route: "/:locale/product-guide/:slug",
     filter: `_type == "post" && slug.current == $slug && language == $locale`,
   },
   {

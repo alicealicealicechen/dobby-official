@@ -29,7 +29,8 @@ export default function Header({
           // Home's path is empty once the locale is stripped, and every route
           // startsWith("") — so it only ever matches the exact root above.
           const itemPath = item.href.replace(/^\/[^/]+/, "");
-          return itemPath !== "" && rest.startsWith(itemPath);
+          // Whole segments only, or /product would claim /product-guide.
+          return itemPath !== "" && `${rest}/`.startsWith(`${itemPath}/`);
         })?.key ?? "");
 
   // Past 24px the wordmark collapses to the bare mark, per the design.

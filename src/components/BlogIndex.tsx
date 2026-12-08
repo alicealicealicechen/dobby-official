@@ -44,9 +44,11 @@ export default function BlogIndex({
     () => new Map(categories.map((c) => [c.slug, c])),
     [categories],
   );
-  const label = (slug: string) => byslug.get(slug)?.title ?? slug;
-  const colour = (slug: string) =>
-    byslug.get(slug)?.color ?? "var(--orange-600)";
+  // GROQ returns null for a post with no category.
+  const label = (slug: string | null) =>
+    (slug && (byslug.get(slug)?.title ?? slug)) || "";
+  const colour = (slug: string | null) =>
+    (slug && byslug.get(slug)?.color) || "var(--orange-600)";
 
   const query = search.trim();
   const showFeatured = !query && page === 1;
@@ -56,7 +58,7 @@ export default function BlogIndex({
   const filtered = query
     ? pool.filter((p) =>
         [p.title, p.excerpt, label(p.category)].some((field) =>
-          field.includes(query),
+          field?.toLowerCase().includes(query.toLowerCase()),
         ),
       )
     : pool;
@@ -107,7 +109,7 @@ export default function BlogIndex({
       {showFeatured && featured && (
         <section className="mx-auto max-w-[1200px] px-6 sm:px-8 pb-10">
           <Link
-            href={path(locale, `/blog/${featured.slug}`)}
+            href={path(locale, `/product-guide/${featured.slug}`)}
             className="grid overflow-hidden rounded-[20px] border border-line bg-card shadow-md lg:grid-cols-[1.1fr_1fr]"
           >
             <div className="flex min-h-[280px] items-center justify-center bg-sage-700 p-8">
@@ -115,7 +117,7 @@ export default function BlogIndex({
             </div>
             <div className="flex flex-col justify-center p-6 sm:p-[clamp(28px,4vw,44px)]">
               <p className="mb-3.5 font-mono text-[11.5px] font-bold tracking-[0.06em] text-primary">
-                {t.featured} · {label(featured.category)}
+                {[t.featured, label(featured.category)].filter(Boolean).join(" · ")}
               </p>
               <h2 className="m-0 mb-3.5 text-[clamp(1.3rem,2.4vw,1.7rem)] leading-[1.35] font-bold tracking-[-0.01em] text-ink">
                 {featured.title}
@@ -137,15 +139,18 @@ export default function BlogIndex({
 
       <section className="mx-auto max-w-[1200px] px-6 sm:px-8 pb-4">
         {pageItems.length === 0 ? (
-          <p className="py-12 text-center text-[15px] text-muted">
-            {query ? t.noResults.replace("{q}", query) : t.empty}
-          </p>
+          // A lone post is already shown as featured; that is not "empty".
+          (query || posts.length === 0) && (
+            <p className="py-12 text-center text-[15px] text-muted">
+              {query ? t.noResults.replace("{q}", query) : t.empty}
+            </p>
+          )
         ) : (
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {pageItems.map((post) => (
               <Link
                 key={post.slug}
-                href={path(locale, `/blog/${post.slug}`)}
+                href={path(locale, `/product-guide/${post.slug}`)}
                 className="flex flex-col overflow-hidden rounded-2xl border border-line bg-card shadow-sm"
               >
                 <span

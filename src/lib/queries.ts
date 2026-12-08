@@ -13,9 +13,9 @@ const POST_FIELDS = groq`
   "slug": slug.current,
   excerpt,
   "category": categories[0]->slug.current,
-  publishedAt,
+  "publishedAt": string::split(publishedAt, "T")[0],
   readTime,
-  "mainImage": {"src": mainImage.asset->url, "alt": mainImage.alt},
+  "mainImage": select(defined(mainImage.asset) => {"src": mainImage.asset->url, "alt": coalesce(mainImage.alt, "")}),
   body[]{ ..., _type == "image" => { ..., "url": asset->url } },
   ${SEO}
 `;

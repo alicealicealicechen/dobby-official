@@ -137,9 +137,9 @@ so the preview never shows you a card that leads nowhere.
 | Home page, Product page | preview **and** editor |
 | A single article | preview **and** editor |
 | A category page | preview **and** editor |
-| **The blog index**, Contact | **preview only** |
+| **The Product Guide index**, Contact | **preview only** |
 
-The blog index is a list of articles rather than a document someone wrote, so
+The Product Guide index is a list of articles rather than a document someone wrote, so
 there is nothing to open beside it. That is expected, not a fault — edit the
 individual articles instead.
 
@@ -158,15 +158,15 @@ for in the other.
 |---|---|
 | **Home page** | dobbyai.co landing page |
 | **Product page** | the Product / Services page |
-| **Post** | each blog article |
-| **Category** | the blog's category labels |
+| **Post** | each Product Guide article |
+| **Category** | the Product Guide's category labels |
 | **Site settings** | footer details, default share image, redirects |
 
 Navigation labels, page layout and button placement are **not** in the editor — those need an engineer. The editor owns the words and the pictures.
 
 ---
 
-## Getting started: your first blog post
+## Getting started: your first Product Guide article
 
 Follow this order the first time through — **step 1 comes first for a reason**.
 
@@ -290,7 +290,7 @@ A **Selling points · Heading**, then a list of points, each with its own Headin
 
 **CTA — the closing call to action**
 
-Eyebrow, Heading, Body and Primary button. **CTA · Secondary links** has a **Goes to** dropdown limited to Product, Blog and Contact — that restriction exists so a link can't point at a page that doesn't exist.
+Eyebrow, Heading, Body and Primary button. **CTA · Secondary links** has a **Goes to** dropdown limited to Product, Product Guide and Contact — that restriction exists so a link can't point at a page that doesn't exist.
 
 ---
 
@@ -360,7 +360,7 @@ Footer details and site-wide defaults. **One document per language**, like every
 
 Site name, Tagline, Site description, Contact email, Address (one line per entry), LinkedIn, Default share image.
 
-**Post byline** is the author name shared by every article — the blog has no separate author records, so all posts carry the same name.
+**Post byline** is the author name shared by every article — the Product Guide has no separate author records, so all posts carry the same name.
 
 **Empty fields fall back to sensible defaults**, so you don't have to fill it all in at once. Set only what you want to change.
 

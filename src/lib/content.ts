@@ -78,7 +78,8 @@ export type Post = {
   title: string;
   slug: string;
   excerpt: string;
-  category: string;
+  /** Null when the post has not been filed under one. */
+  category: string | null;
   publishedAt: string;
   readTime: string;
   /** Served from the Sanity asset CDN; absent until the post has one. */
@@ -218,7 +219,7 @@ const UNCATEGORISED: Category = {
 
 export function resolveCategory(
   categories: Category[],
-  slug: string,
+  slug: string | null,
 ): Category {
   return (
     categories.find((c) => c.slug === slug) ?? categories[0] ?? UNCATEGORISED

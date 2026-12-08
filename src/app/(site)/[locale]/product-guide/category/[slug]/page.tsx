@@ -36,7 +36,7 @@ export async function generateMetadata({
   return {
     title: `${category.title} · ${getDictionary(locale).blog.title}`,
     description: category.description,
-    alternates: { canonical: path(locale, `/blog/category/${slug}`) },
+    alternates: { canonical: path(locale, `/product-guide/category/${slug}`) },
   };
 }
 
@@ -63,7 +63,7 @@ export default async function BlogCategoryPage({
         baseUrl={site.url}
         items={[
           { label: t.breadcrumb.home, href: path(locale) },
-          { label: t.breadcrumb.blog, href: path(locale, "/blog") },
+          { label: t.breadcrumb.blog, href: path(locale, "/product-guide") },
           { label: category.title },
         ]}
       />
@@ -92,7 +92,7 @@ export default async function BlogCategoryPage({
               {posts.map((post) => (
                 <Link
                   key={post.slug}
-                  href={path(locale, `/blog/${post.slug}`)}
+                  href={path(locale, `/product-guide/${post.slug}`)}
                   className="flex flex-col overflow-hidden rounded-2xl border border-line bg-card"
                 >
                   <div
@@ -125,7 +125,7 @@ export default async function BlogCategoryPage({
           )}
 
           <p className="mt-8">
-            <Link href={path(locale, "/blog")} className="text-sm font-semibold">
+            <Link href={path(locale, "/product-guide")} className="text-sm font-semibold">
               {t.blog.allPosts}
             </Link>
           </p>

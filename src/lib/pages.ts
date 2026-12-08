@@ -129,7 +129,7 @@ const HOME: Record<Locale, HomeContent> = {
       primary: "預約 Demo",
       secondary: [
         { label: "了解產品", to: "/product" },
-        { label: "閱讀部落格", to: "/blog" },
+        { label: "閱讀產品指南", to: "/product-guide" },
       ],
     },
   },
@@ -207,7 +207,7 @@ const HOME: Record<Locale, HomeContent> = {
       primary: "Book a demo",
       secondary: [
         { label: "See the product", to: "/product" },
-        { label: "Read the blog", to: "/blog" },
+        { label: "Read the Product Guide", to: "/product-guide" },
       ],
     },
   },
