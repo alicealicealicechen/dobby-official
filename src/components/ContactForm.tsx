@@ -9,12 +9,15 @@ const FIELD =
   "w-full rounded-lg border-[1.5px] border-line-2 px-3.5 text-[14.5px] text-ink transition-colors duration-150 ease-standard placeholder:text-muted focus:border-primary focus:outline-none";
 
 export type ContactLabels = {
+  formTitle: string;
   name: string;
   namePlaceholder: string;
   email: string;
   emailPlaceholder: string;
+  company: string;
+  companyPlaceholder: string;
   message: string;
-  messagePlaceholder: string;
+  environment: string;
   submit: string;
   sending: string;
   successTitle: string;
@@ -52,8 +55,10 @@ export default function ContactForm({
         body: JSON.stringify({
           name: data.get("name"),
           email: data.get("email"),
+          company: data.get("company"),
           message: data.get("message"),
-          company: data.get("company"), // honeypot
+          environment: data.get("environment"),
+          website: data.get("website"), // honeypot
           turnstileToken: data.get("cf-turnstile-response"),
           locale,
         }),
@@ -94,6 +99,8 @@ export default function ContactForm({
       onSubmit={handleSubmit}
       className="relative flex flex-col gap-[18px] rounded-2xl border border-line bg-card p-6 sm:p-8"
     >
+      <h2 className="m-0 text-[19px] font-bold text-ink">{t.formTitle}</h2>
+
       {state === "error" && (
         <div
           role="alert"
@@ -152,6 +159,24 @@ export default function ContactForm({
 
       <div>
         <label
+          htmlFor="company"
+          className="mb-1.5 block text-[13.5px] font-semibold text-ink"
+        >
+          {t.company}
+        </label>
+        <input
+          id="company"
+          name="company"
+          type="text"
+          autoComplete="organization"
+          maxLength={200}
+          placeholder={t.companyPlaceholder}
+          className={`${FIELD} h-11`}
+        />
+      </div>
+
+      <div>
+        <label
           htmlFor="message"
           className="mb-1.5 block text-[13.5px] font-semibold text-ink"
         >
@@ -161,9 +186,24 @@ export default function ContactForm({
           id="message"
           name="message"
           required
-          rows={5}
+          rows={4}
           maxLength={5000}
-          placeholder={t.messagePlaceholder}
+          className={`${FIELD} resize-y py-3`}
+        />
+      </div>
+
+      <div>
+        <label
+          htmlFor="environment"
+          className="mb-1.5 block text-[13.5px] font-semibold text-ink"
+        >
+          {t.environment}
+        </label>
+        <textarea
+          id="environment"
+          name="environment"
+          rows={4}
+          maxLength={5000}
           className={`${FIELD} resize-y py-3`}
         />
       </div>
@@ -174,10 +214,10 @@ export default function ContactForm({
         aria-hidden
         className="pointer-events-none absolute -left-[9999px] h-0 w-0 overflow-hidden"
       >
-        <label htmlFor="company">Company</label>
+        <label htmlFor="website">Website</label>
         <input
-          id="company"
-          name="company"
+          id="website"
+          name="website"
           type="text"
           tabIndex={-1}
           autoComplete="off"

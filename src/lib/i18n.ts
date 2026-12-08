@@ -38,11 +38,11 @@ export function path(locale: Locale, to = "/"): string {
 
 const dictionaries = {
   zh: {
-    nav: { home: "首頁", product: "產品", blog: "部落格", contact: "聯絡我們" },
+    nav: { home: "首頁", product: "產品", blog: "產品指南", contact: "聯絡我們" },
     breadcrumb: {
       home: "首頁",
       product: "產品 / 服務",
-      blog: "部落格",
+      blog: "產品指南",
       contact: "聯絡我們",
     },
     footer: {
@@ -53,9 +53,9 @@ const dictionaries = {
       terms: "服務條款",
     },
     blog: {
-      eyebrow: "Blog",
-      title: "部落格",
-      lede: "地端 AI 導入的實務觀點與案例分享",
+      eyebrow: "Product Guide",
+      title: "產品指南",
+      lede: "企業建置與導入 AI 的實用指南",
       searchPlaceholder: "搜尋文章…",
       searchLabel: "搜尋文章",
       featured: "精選文章",
@@ -77,12 +77,15 @@ const dictionaries = {
       title: "聯絡我們",
       lede: "一起探討 Dobby 如何在您的環境中運作",
       body: "請告訴我們您的 AI 應用情境、現有基礎架構與需求。我們將協助評估技術可行性，並討論在您的環境中可以如何部署。",
+      formTitle: "告訴我們您的需求",
       name: "姓名",
       namePlaceholder: "您的姓名",
       email: "Email",
       emailPlaceholder: "you@company.com",
-      message: "需求說明",
-      messagePlaceholder: "請簡述您的場域與需求",
+      company: "公司",
+      companyPlaceholder: "您的公司名稱",
+      message: "您想打造什麼？",
+      environment: "請簡述您目前的環境或需求",
       submit: "送出",
       sending: "傳送中…",
       successTitle: "已收到您的訊息",
@@ -101,11 +104,11 @@ const dictionaries = {
   },
 
   en: {
-    nav: { home: "Home", product: "Product", blog: "Blog", contact: "Contact" },
+    nav: { home: "Home", product: "Product", blog: "Product Guide", contact: "Contact" },
     breadcrumb: {
       home: "Home",
       product: "Product",
-      blog: "Blog",
+      blog: "Product Guide",
       contact: "Contact",
     },
     footer: {
@@ -116,9 +119,9 @@ const dictionaries = {
       terms: "Terms of service",
     },
     blog: {
-      eyebrow: "Blog",
-      title: "Blog",
-      lede: "Field notes and case studies on deploying AI on-premise",
+      eyebrow: "Dobby AI",
+      title: "Product Guide",
+      lede: "Practical guides to building and deploying enterprise AI",
       searchPlaceholder: "Search articles…",
       searchLabel: "Search articles",
       featured: "Featured",
@@ -140,12 +143,15 @@ const dictionaries = {
       title: "Contact us",
       lede: "Let's explore how Dobby can work in your environment.",
       body: "Tell us about your AI use case, current infrastructure, and requirements. We'll help assess the technical fit and discuss what deployment could look like in your environment.",
+      formTitle: "Tell us what you need",
       name: "Name",
       namePlaceholder: "Your name",
       email: "Email",
       emailPlaceholder: "you@company.com",
-      message: "What do you need?",
-      messagePlaceholder: "Tell us about your environment and requirements",
+      company: "Company",
+      companyPlaceholder: "Your company",
+      message: "What are you looking to build?",
+      environment: "Tell us about your current environment or requirements",
       submit: "Send",
       sending: "Sending…",
       successTitle: "Message received",
@@ -178,7 +184,7 @@ export function getNav(locale: Locale): NavItem[] {
   return [
     { key: "home", label: nav.home, href: path(locale) },
     { key: "product", label: nav.product, href: path(locale, "/product") },
-    // Blog hidden for now; its routes live in the private `_blog` folder.
+    { key: "blog", label: nav.blog, href: path(locale, "/product-guide") },
     { key: "contact", label: nav.contact, href: path(locale, "/contact") },
   ];
 }

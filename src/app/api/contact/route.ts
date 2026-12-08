@@ -26,7 +26,13 @@ const FROM = process.env.CONTACT_FROM_EMAIL ?? "onboarding@resend.dev";
 // prefix, or an unset variable silently tags live enquiries as tests.
 const SUBJECT_PREFIX = process.env.CONTACT_SUBJECT_PREFIX ?? "";
 
-const MAX_LENGTHS = { name: 100, email: 200, message: 5000 };
+const MAX_LENGTHS = {
+  name: 100,
+  email: 200,
+  company: 200,
+  message: 5000,
+  environment: 5000,
+};
 
 // `name` is interpolated into the Subject header and `email` into Reply-To.
 // A control character in either is a header-injection attempt or corrupt input,
@@ -109,7 +115,9 @@ function rateLimited(ip: string): boolean {
 async function sendEmail(fields: {
   name: string;
   email: string;
+  company: string;
   message: string;
+  environment: string;
   locale: string;
 }): Promise<void> {
   const key = process.env.RESEND_API_KEY;
@@ -129,9 +137,14 @@ async function sendEmail(fields: {
       text: [
         `姓名: ${fields.name}`,
         `Email: ${fields.email}`,
+        `公司: ${fields.company || "—"}`,
         `語系: ${fields.locale}`,
         "",
+        "想打造什麼:",
         fields.message,
+        "",
+        "目前環境或需求:",
+        fields.environment || "—",
       ].join("\n"),
     }),
   });
@@ -157,15 +170,18 @@ export async function POST(request: Request) {
 
   // Honeypot: a field hidden from people. Anything filling it is a bot, and it
   // gets a 200 so the bot has no signal to retry with.
-  if (typeof body.company === "string" && body.company.trim() !== "") {
+  if (typeof body.website === "string" && body.website.trim() !== "") {
     return Response.json({ ok: true });
   }
 
   const name = String(body.name ?? "").trim();
   const email = String(body.email ?? "").trim();
+  const company = String(body.company ?? "").trim();
   const message = String(body.message ?? "").trim();
+  const environment = String(body.environment ?? "").trim();
   const locale = body.locale === "en" ? "en" : "zh";
 
+  // Company and environment are optional.
   if (!name || !email || !message) {
     return Response.json({ error: "missing_fields" }, { status: 400 });
   }
@@ -178,7 +194,9 @@ export async function POST(request: Request) {
   if (
     name.length > MAX_LENGTHS.name ||
     email.length > MAX_LENGTHS.email ||
-    message.length > MAX_LENGTHS.message
+    company.length > MAX_LENGTHS.company ||
+    message.length > MAX_LENGTHS.message ||
+    environment.length > MAX_LENGTHS.environment
   ) {
     return Response.json({ error: "too_long" }, { status: 400 });
   }
@@ -191,7 +209,7 @@ export async function POST(request: Request) {
     return Response.json({ error: captcha.reason }, { status: 403 });
   }
 
-  const fields = { name, email, message, locale };
+  const fields = { name, email, company, message, environment, locale };
 
   try {
     await sendEmail(fields);
