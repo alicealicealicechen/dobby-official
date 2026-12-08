@@ -37,17 +37,19 @@ export type HomeContent = {
 export type ProductContent = {
   hero: { title: string; lede: string };
   overview: {
-    title: string;
     image?: string;
     imageAlt: string;
     features: { icon: IconName; title: string; body: string }[];
   };
+  stepsTitle: string;
+  steps: { title: string; body: string }[];
   plansTitle: string;
   plans: {
     name: string;
     subtitle: string;
     description: string;
     features: string[];
+    cta?: string;
   }[];
   faqTitle: string;
   faqs: { q: string; a: string }[];
@@ -214,82 +216,153 @@ const HOME: Record<Locale, HomeContent> = {
 const PRODUCT: Record<Locale, ProductContent> = {
   zh: {
     hero: {
-      title: "Dobby",
-      lede: "從文件整理到 RAG 問答，一套完整、可重現、可稽核的地端 AI 工作流程。",
+      title: "在自有環境中建置並運行 AI Agent",
+      lede: "Dobby 整合文件智慧解析、RAG（檢索增強生成）、模型微調、模型部署與 AI Agent 等功能，協助企業在自有環境中建置並部署地端 AI 解決方案。",
     },
     overview: {
-      title: "功能總覽",
       imageAlt: "Dobby 工作平台介面",
       features: [
         {
-          icon: "upload",
-          title: "全離線資料處理",
-          body: "PDF、Word、圖片、表格皆可在地端完成解析與索引。",
+          icon: "fileText",
+          title: "解析企業文件",
+          body: "從 PDF、Office 文件、試算表、圖片、表格、圖表到各類示意圖，Dobby 都能協助解析並結構化其中的資訊。透過文件解析與視覺模型，將複雜的原始資料轉換成 AI 系統能夠檢索、理解並運用的資訊。",
         },
         {
           icon: "lock",
-          title: "完整權限管理",
-          body: "依工作空間與專案設定存取範圍，確保每個人只看得到該看的資料。",
+          title: "建立私有知識庫",
+          body: "透過 RAG（檢索增強生成），讓 AI 模型能夠運用企業內部知識。Dobby 結合語意向量搜尋、關鍵字搜尋與重排序（Reranking），在生成回答前先找出相關資訊，提升回答的相關性。",
         },
         {
           icon: "edit",
-          title: "參數可調行為邏輯",
-          body: "檢索門檻、採樣策略與生成彈性皆可依場域調整。",
+          title: "打造符合企業需求的 AI 模型",
+          body: "透過模型微調，讓模型更貼近企業的專業術語、任務邏輯、輸出格式與行為規範。Dobby 支援 LoRA 微調流程，訓練資料量則可依可用的運算與儲存資源彈性擴充。",
+        },
+        {
+          icon: "dualChat",
+          title: "建置支援複雜工作流程的 AI Agent",
+          body: "透過 AI Agent 能力，讓 AI 不再只是產生單次回答，也能運用知識、工具與作業規則，協助處理更複雜的任務。Dobby Agent 提供 Agent 執行框架、文件自主查找與工具調用能力，支援更進階的 AI 工作流程。",
         },
       ],
     },
-    plansTitle: "三種級別",
+    stepsTitle: "Dobby AI 的運作流程",
+    steps: [
+      {
+        title: "資料匯入（Ingest）",
+        body: "上傳常見格式的文件與資料，包括 PDF、DOC、DOCX、TXT、CSV、HTML、PPTX、XLSX、XLS，以及常見的圖片格式。",
+      },
+      {
+        title: "內容理解（Understand）",
+        body: "透過文件解析與視覺模型，辨識並理解文字、表格、圖表、示意圖及其他視覺元素，讓複雜的文件內容也能應用於後續的 AI 工作流程。",
+      },
+      {
+        title: "資訊檢索（Retrieve）",
+        body: "Dobby 的混合式 RAG 檢索流程結合語意向量搜尋與關鍵字搜尋，再透過重排序機制，優先找出知識庫中最相關的資訊。",
+      },
+      {
+        title: "生成回答（Generate）",
+        body: "AI 模型根據檢索到的資訊，生成符合上下文的回答。對話記憶功能支援後續追問，而 Agentic RAG 則能針對更複雜的問題，採用相應的資訊檢索策略。",
+      },
+      {
+        title: "模型調適（Adapt）",
+        body: "針對支援的模型進行微調，使其更能掌握企業的專業術語、任務邏輯、行為規範與預期輸出格式。",
+      },
+      {
+        title: "權限與稽核（Govern）",
+        body: "透過權限管理與稽核紀錄，協助企業控管存取權限、掌握系統運作狀況，並提升 AI 作業的管理與監督能力。",
+      },
+    ],
+    plansTitle: "選擇最適合您需求的方案",
     plans: [
       {
         name: "Lite",
-        subtitle: "經濟實惠",
-        description: "小團隊初步驗證效果",
+        subtitle: "入門方案",
+        description: "適合想從特定 AI 知識應用情境開始，評估與驗證 Dobby 的團隊。",
         features: [
-          "支援 3 人同時使用",
-          "支援至多 9 個 RAG 問答視窗",
+          "支援 3 位使用者同時使用",
+          "最多支援 9 個 RAG 問答工作階段",
           "雙模型驗證",
-          "細緻流程資料處理",
+          "精細化資料處理流程",
+          "模型微調",
         ],
+        cta: "了解 Lite 方案",
       },
       {
         name: "Standard",
-        subtitle: "企業優惠",
-        description: "企業正式導入，AI 全面協作",
+        subtitle: "企業方案",
+        description: "適合希望在不同團隊中導入私有 AI 應用的企業。",
         features: [
-          "Lite 方案的所有內容",
-          "進階支援同時使用者 15 人",
-          "無限制 RAG 問答視窗",
-          "優先技術支援 / 客製串接",
+          "包含 Lite 方案的所有功能",
+          "RAG 問答工作階段不限次數",
+          "權限管理",
+          "客戶服務 Agent",
+          "客製化整合",
         ],
+        cta: "了解 Standard 方案",
       },
       {
         name: "Agent",
-        subtitle: "專業用戶",
-        description: "Agentic AI，複雜工作",
+        subtitle: "進階方案",
+        description: "適合需要 AI Agent 自主檢索資訊、運用工具並處理複雜工作流程的企業。",
         features: [
-          "Standard 方案的所有內容",
-          "直接精準翻找資料",
-          "更全面的 AI 體驗",
+          "RAG 問答工作階段不限次數",
+          "權限管理",
+          "客戶服務 Agent",
+          "Agent 執行框架（Agent Harness）",
+          "自主文件查找",
+          "工具調用能力",
         ],
+        cta: "了解 Agent 方案",
       },
     ],
-    faqTitle: "常見問題",
+    faqTitle: "常見問題（FAQ）",
     faqs: [
       {
-        q: "市面上的 AI 方案很多，為什麼選擇 Dobby AI？",
-        a: "我們專注服務「資料無法上雲」、受法規限制的企業。不追求服務所有人，而是理解這群企業的困境，把這個市場做到最好：讓 IT 保有掌控權，一般使用者也能輕鬆上手。",
+        q: "Dobby AI 是什麼？",
+        a: "Dobby AI 是一套企業級地端 AI 平台，協助企業在自有環境中建置與運行 AI Agent。平台整合私有 AI 模型、RAG（檢索增強生成）、模型微調、文件智慧解析、模型服務部署、工具整合、人機協作流程與治理機制，支援企業打造各類 AI 應用。",
       },
       {
-        q: "這樣的投資，能為我們創造什麼價值？",
-        a: "有客戶過往每天要花 30 分鐘檢查、交叉比對數十份文件，現在用 Dobby AI 不到 30 秒，在特殊屬性資料的細緻流程設計下準確率達 99%。更重要的是，他們建立起蒐集、搜尋與治理資料的知識庫，成為競爭對手難以追趕的優勢。",
+        q: "什麼是地端 AI 平台？為什麼 Dobby 採用地端部署？",
+        a: "地端 AI 平台是在組織自有的基礎架構中運行 AI 模型並處理資料，而非必須將敏感資料傳送至公有雲。\n\nDobby 專為因法規遵循、資訊安全、隱私保護或資料主權等要求，而無法將資料移出自身環境的組織設計。平台支援地端部署、本機端（localhost）部署，以及完全隔離網路的部署環境（Air-gapped）。",
       },
       {
-        q: "目前市面上開源套件這麼多，我為什麼不自己搭建，要用 Dobby AI？",
-        a: "開源工具給予自由，但持續優化需要時間。Dobby 用過往經驗處理軟體相依性與資料處理的問題，讓準確率盡可能泛化提升。如果您的 IT 時間更適合解決業務問題，Dobby AI 是值得信賴的起點。",
+        q: "Dobby AI 適合哪些類型的組織？",
+        a: "Dobby 適合擁有敏感資料、複雜作業流程，且重視系統控制與治理機制的組織。常見的應用領域包括金融、保險、製造、醫療與政府機關。",
       },
       {
-        q: "我們能真正掌控這套系統嗎？",
-        a: "Dobby 的名字源自《哈利波特》裡渴望自由的小精靈。我們相信好的 AI 應該賦予自由，而非限制：IT 保有主導權、資料留在您的機房、系統可自由整合。我們建立的是夥伴關係，而不只是依賴關係。",
+        q: "Dobby 如何保護企業資料？",
+        a: "Dobby 讓資料與 AI 工作負載保留在客戶自有的環境中。文件、向量嵌入（Embeddings）、向量資料庫、模型與對話資料，都能留存在組織的基礎架構內。\n\n此外，Dobby 支援權限控管與使用者層級的授權機制，讓組織能夠管理不同使用者對特定知識內容與工作流程的存取權限。",
+      },
+      {
+        q: "Dobby RAG 是什麼？運作方式為何？",
+        a: "Dobby 透過 RAG（檢索增強生成），將 AI 模型與企業內部的私有知識及持續更新的資訊串接。\n\n其檢索流程結合關鍵字搜尋、語意向量搜尋與重排序（Reranking），在生成回答前找出相關資訊。Dobby 也支援多語言向量嵌入、對話記憶與 Agentic RAG，以因應不同的資訊檢索需求。",
+      },
+      {
+        q: "Dobby 同時支援模型微調與 RAG 嗎？",
+        a: "是的。Dobby 同時支援模型微調與 RAG，兩者的用途不同，可以相互搭配。\n\n模型微調主要用於調整模型的行為、專業術語、輸出格式與任務邏輯；RAG 則用於提供持續變動的外部知識，例如企業文件、產品資訊、法規與歷史案例。\n\n兩者也可以結合使用：透過模型微調，讓 AI 更符合企業預期的行為與作業方式；再透過 RAG，提供 AI 執行任務所需的知識。",
+      },
+      {
+        q: "Dobby 能處理 PDF、Word、試算表與圖片等文件嗎？",
+        a: "可以。Dobby 支援多種文件與圖片格式，包括 PDF、DOC、DOCX、TXT、CSV、HTML、PPTX、XLSX、XLS、JPG、JPEG 與 PNG。\n\n其文件智慧解析功能可處理文字、表格、圖表、示意圖，以及其他結構化或視覺化內容。",
+      },
+      {
+        q: "Dobby 能與現有的企業系統整合嗎？",
+        a: "Dobby 的設計目標之一，是讓 AI Agent 能與企業資料、工具及工作流程整合。其 Agent 架構支援工具調用、專有資料系統整合，以及依組織需求設定的作業規則。\n\n實際整合方式仍須依據客戶現有的系統環境與應用情境評估，可在技術評估階段進一步確認。",
+      },
+      {
+        q: "為什麼選擇 Dobby，而不是使用開源工具自行建置 AI 平台？",
+        a: "開源工具可以提供建置企業 AI 系統所需的各種元件，但企業仍須自行整合、設定、維護與管理這些元件，並建立相應的治理機制。\n\nDobby 將 RAG、文件處理、模型微調、模型服務部署與切換、人機協作流程及治理功能整合在同一套地端 AI 平台中。\n\n對正在評估自行建置或採用現成平台的企業而言，除了考量個別技術元件是否可用，也應評估將這些元件整合成可長期維護、能在正式環境中穩定運作的系統，需要投入多少工程與維運資源。",
+      },
+      {
+        q: "企業對 Dobby 擁有多少控制權？",
+        a: "Dobby 的設計理念是讓企業能掌握自身的 AI 運作環境。AI 模型與資料可保留在組織的基礎架構內；平台也支援檢索與生成行為的設定、權限管理、Skills（可重複使用的工作指令），以及人工監督機制。\n\n企業也能依需求選擇支援的硬體環境，並在有需要時整合外部模型供應商。",
+      },
+      {
+        q: "Dobby AI 可以取代員工嗎？",
+        a: "Dobby 的定位並非全面取代各類工作中的人員，而是讓 AI 處理適合自動化的任務，同時在需要人類判斷的環節保留人工參與。\n\n透過人機協作（Human-in-the-loop）功能，AI Agent 可以在工作流程中暫停、請人員做出決策，再於後續繼續執行流程。",
+      },
+      {
+        q: "Dobby Lite、Standard 與 Agent 有什麼差異？",
+        a: "Dobby Lite 適合希望先驗證平台與特定 AI 知識應用情境的小型團隊，提供 RAG 問答、雙模型驗證、資料處理流程與模型微調等功能。\n\nDobby Standard 適合需要在組織內更廣泛導入 AI 的企業，除了基本功能外，也提供不限次數的 RAG 問答工作階段、優先支援服務、客製化整合與權限管理。\n\nDobby Agent 則進一步提供支援複雜工作流程的 AI Agent 能力，包括 Agent 執行框架（Agent Harness）、自主文件查找與工具調用。",
       },
     ],
     closing: { title: "想看看實際運作方式？", cta: "預約 Demo" },
@@ -297,85 +370,156 @@ const PRODUCT: Record<Locale, ProductContent> = {
 
   en: {
     hero: {
-      title: "Dobby",
-      lede: "From document wrangling to RAG Q&A — one complete, reproducible, auditable on-premise AI workflow.",
+      title: "Build and operate AI agents inside your own environment.",
+      lede: "Dobby brings together document intelligence, RAG, fine-tuning, model serving, and AI agent capabilities for enterprise on-premise AI deployment.",
     },
     overview: {
-      title: "What it does",
       imageAlt: "The Dobby workspace",
       features: [
         {
-          icon: "upload",
-          title: "Fully offline data processing",
-          body: "PDFs, Word files, images and tables are parsed and indexed entirely on your own hardware.",
+          icon: "fileText",
+          title: "Process enterprise documents",
+          body: "Parse and structure information from PDFs, Office documents, spreadsheets, images, tables, charts, and diagrams. Dobby uses document and vision models to turn complex source material into information that AI systems can retrieve and work with.",
         },
         {
           icon: "lock",
-          title: "Full permission management",
-          body: "Scope access by workspace and project, so people only ever see what they should.",
+          title: "Build private knowledge bases",
+          body: "Connect AI models to your organization's internal knowledge through Retrieval-Augmented Generation (RAG). Dobby combines semantic vector search, keyword search, and reranking to retrieve relevant information before generating an answer.",
         },
         {
           icon: "edit",
-          title: "Tunable behaviour",
-          body: "Retrieval thresholds, sampling strategy and generation latitude adapt to your domain.",
+          title: "Adapt AI to your organization",
+          body: "Use fine-tuning to adapt models to your organization's terminology, task logic, output formats, and behavioral requirements. Dobby supports LoRA workflows, with unlimited training data subject to available infrastructure.",
+        },
+        {
+          icon: "dualChat",
+          title: "Build AI agents for complex workflows",
+          body: "Use agentic capabilities to let AI work with knowledge, tools, and operational rules rather than only generating standalone responses. Dobby Agent provides an agent harness, autonomous document lookup, and tool use for more complex tasks.",
         },
       ],
     },
-    plansTitle: "Three tiers",
+    stepsTitle: "How Dobby AI Works",
+    steps: [
+      {
+        title: "Ingest",
+        body: "Upload documents and data in commonly used formats, including PDF, DOC, DOCX, TXT, CSV, HTML, PPTX, XLSX, XLS, and common image formats.",
+      },
+      {
+        title: "Understand",
+        body: "Document and vision models interpret text, tables, charts, diagrams, and other visual elements, making complex document content available for downstream AI workflows.",
+      },
+      {
+        title: "Retrieve",
+        body: "Dobby's hybrid RAG pipeline combines semantic vector search and keyword search, then uses reranking to prioritize relevant information from your knowledge base.",
+      },
+      {
+        title: "Generate",
+        body: "AI models use retrieved information to generate context-aware responses. Conversation memory supports follow-up questions, while Agentic RAG enables retrieval strategies for more complex queries.",
+      },
+      {
+        title: "Adapt",
+        body: "Fine-tune supported models to better handle your organization's terminology, task logic, behavioral requirements, and desired output formats.",
+      },
+      {
+        title: "Govern",
+        body: "Use permissions and audit logs to support access control, operational visibility, and administrative oversight of AI activities.",
+      },
+    ],
+    plansTitle: "Choose A Solution That Fits Your Needs",
     plans: [
       {
         name: "Lite",
         subtitle: "Entry level",
-        description: "For small teams validating the fit",
+        description: "For teams validating Dobby with focused AI knowledge workflows.",
         features: [
           "3 concurrent users",
           "Up to 9 RAG Q&A sessions",
           "Dual-model verification",
           "Fine-grained data pipelines",
+          "Fine-tuning",
         ],
+        cta: "Explore Lite",
       },
       {
         name: "Standard",
         subtitle: "Business",
-        description: "Full rollout, AI across the organisation",
+        description: "For organizations deploying private AI across teams.",
         features: [
           "Everything in Lite",
-          "Up to 15 concurrent users",
           "Unlimited RAG Q&A sessions",
-          "Priority support and custom integration",
+          "Permission management",
+          "Customer Support Agent",
+          "Custom integration",
         ],
+        cta: "Explore Standard",
       },
       {
         name: "Agent",
         subtitle: "Advanced",
-        description: "Agentic AI for complex work",
+        description: "For complex workflows that require AI agents to retrieve information and use tools.",
         features: [
-          "Everything in Standard",
-          "Precise autonomous document lookup",
-          "The complete Dobby experience",
+          "Unlimited RAG Q&A sessions",
+          "Permission management",
+          "Customer Support Agent",
+          "Agent harness",
+          "Autonomous document lookup",
+          "Tool use",
         ],
+        cta: "Explore Agent",
       },
     ],
-    faqTitle: "Frequently asked",
+    faqTitle: "Frequently Asked Questions",
     faqs: [
       {
-        q: "There are plenty of AI vendors. Why Dobby AI?",
-        a: "We serve companies whose data cannot go to the cloud and who work under regulatory constraints. Rather than trying to serve everyone, we understand this group's problems and do this market properly: IT keeps control, and ordinary users still find it easy.",
+        q: "What is Dobby AI?",
+        a: "Dobby AI is an on-premise enterprise AI platform for building and operating AI agents within your own environment. It brings together private AI models, RAG, fine-tuning, document intelligence, model serving, tools, human-in-the-loop workflows, and governance capabilities to support enterprise AI applications.",
       },
       {
-        q: "What return does this investment produce?",
-        a: "One customer spent 30 minutes a day checking and cross-referencing dozens of documents. With Dobby AI it takes under 30 seconds, at 99% accuracy on their specific document types. More importantly, they built a knowledge base for collecting, searching and governing their data — an advantage competitors struggle to catch up with.",
+        q: "What is an on-premise AI platform, and why does Dobby run on-premise?",
+        a: "An on-premise AI platform runs AI models and processes data within an organization's own infrastructure rather than requiring sensitive data to be sent to a public cloud.\n\nDobby is designed for organizations whose data cannot leave their environment because of regulatory, security, privacy, or data-sovereignty requirements. It can support on-premise, localhost, and fully air-gapped deployments.",
       },
       {
-        q: "With so many open-source packages available, why not build it ourselves?",
-        a: "Open-source tools give you freedom, but continuous tuning takes time. Dobby brings prior experience with dependency management and data processing so accuracy generalises. If your IT team's hours are better spent on business problems, Dobby AI is a dependable place to start.",
+        q: "What types of organizations is Dobby AI designed for?",
+        a: "Dobby is designed for organizations with sensitive data, complex operational workflows, and requirements for control and governance. Typical environments include finance, insurance, manufacturing, healthcare, and government.",
       },
       {
-        q: "Will we genuinely control the system?",
-        a: "Dobby is named after the house-elf from Harry Potter who longed to be free. We believe good AI should grant freedom rather than restrict it: IT stays in charge, data stays in your server room, and the system integrates on your terms. We're building a partnership, not a dependency.",
+        q: "How does Dobby protect enterprise data?",
+        a: "Dobby keeps data and AI workloads inside the customer's environment. Documents, embeddings, vector databases, models, and conversation data can remain within the organization's infrastructure.\n\nDobby also supports permission controls and per-user authorization, allowing organizations to govern who can access specific knowledge and workflows.",
+      },
+      {
+        q: "What is Dobby RAG, and how does it work?",
+        a: "Dobby uses Retrieval-Augmented Generation (RAG) to connect AI models with an organization's private and continuously changing knowledge.\n\nIts retrieval pipeline combines keyword search, semantic vector search, and reranking to identify relevant information before generating an answer. Dobby also supports multilingual embeddings, conversation memory, and Agentic RAG.",
+      },
+      {
+        q: "Does Dobby support fine-tuning as well as RAG?",
+        a: "Yes. Dobby supports both fine-tuning and RAG, but they serve different purposes.\n\nFine-tuning is used to adapt model behavior, terminology, output formats, and task logic. RAG is used to provide changing external knowledge such as company documents, product information, regulations, and historical cases.\n\nThe two can also be combined: fine-tuning establishes how the AI should behave, while RAG provides the knowledge it needs to work with.",
+      },
+      {
+        q: "Can Dobby process documents such as PDFs, Word files, spreadsheets, and images?",
+        a: "Yes. Dobby supports multiple document and image formats, including PDF, DOC, DOCX, TXT, CSV, HTML, PPTX, XLSX, XLS, JPG, JPEG, and PNG.\n\nIts document intelligence capabilities can process text, tables, charts, diagrams, and other structured or visual content.",
+      },
+      {
+        q: "Can Dobby integrate with existing enterprise systems?",
+        a: "Dobby is designed to integrate AI agents with enterprise data, tools, and workflows. Its agent architecture supports tool use, proprietary data systems, and organization-specific operational rules.\n\nIntegration requirements depend on the customer's existing environment and use case, which can be assessed as part of the technical assessment.",
+      },
+      {
+        q: "Why use Dobby instead of building an AI platform with open-source tools?",
+        a: "Open-source components can provide the building blocks for an enterprise AI system, but organizations still need to integrate, configure, maintain, and govern those components.\n\nDobby brings capabilities such as RAG, document processing, fine-tuning, model serving and switching, human-in-the-loop workflows, and governance into an integrated on-premise platform.\n\nFor organizations evaluating build versus buy, the relevant question is not only whether the individual components are available, but also how much engineering and operational work is required to turn them into a maintainable production system.",
+      },
+      {
+        q: "How much control does an organization have over Dobby?",
+        a: "Dobby is designed to give organizations control over their AI environment. AI models and data can remain within the organization's infrastructure, and the platform supports configurable retrieval and generation behavior, permission management, Skills, and human oversight.\n\nOrganizations can also choose supported hardware environments and integrate external model providers when required.",
+      },
+      {
+        q: "Can Dobby AI replace employees?",
+        a: "Dobby is not supposed to replace people across every workflow. Its approach is to let AI handle the work it can perform while keeping human judgment in the workflow when decisions require human input.\n\nDobby's human-in-the-loop capability allows an AI agent to pause, request a human decision, and resume the workflow later.",
+      },
+      {
+        q: "What is the difference between Dobby Lite, Standard, and Agent?",
+        a: "Dobby Lite is designed for smaller teams validating the platform and includes RAG Q&A, dual-model verification, data pipelines, and fine-tuning.\n\nDobby Standard is designed for broader organizational deployment, adding unlimited RAG Q&A sessions, priority support, custom integration, and permission management.\n\nDobby Agent adds agentic capabilities for more complex workflows, including an agent harness, autonomous document lookup, and tool use.",
       },
     ],
-    closing: { title: "Want to see it working?", cta: "Book a demo" },
+    closing: { title: "Want to see it working?", cta: "Book a Demo" },
   },
 };
 
@@ -423,6 +567,8 @@ export async function getProductContent(
         ? remote.overview.features
         : seed.overview.features,
     },
+    stepsTitle: remote.stepsTitle || seed.stepsTitle,
+    steps: remote.steps?.length ? remote.steps : seed.steps,
     plansTitle: remote.plansTitle || seed.plansTitle,
     plans: remote.plans?.length ? remote.plans : seed.plans,
     faqTitle: remote.faqTitle || seed.faqTitle,

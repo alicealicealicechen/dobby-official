@@ -55,7 +55,7 @@ export default async function ProductPage({
 
       <main>
         <section className="mx-auto max-w-[1200px] px-6 pt-14 pb-8 sm:px-8 sm:pt-20 sm:pb-10 text-center">
-          <h1 className="m-0 mb-6 text-[clamp(2.75rem,9vw,7rem)] leading-[1] sm:leading-[0.95] font-semibold tracking-[0.02em] text-ink">
+          <h1 className="text-balance mx-auto mt-0 mb-6 max-w-[960px] text-[clamp(2.25rem,5.5vw,4.25rem)] leading-[1.15] font-semibold tracking-[-0.02em] text-ink">
             {content.hero.title}
           </h1>
           <p className="text-balance mx-auto m-0 max-w-[640px] text-[17px] leading-[1.7] font-medium text-secondary sm:text-[20px]">
@@ -86,10 +86,7 @@ export default async function ProductPage({
             )}
           </div>
           <div>
-            <h2 className="m-0 mb-4 text-[clamp(1.6rem,2.5vw,2rem)] font-bold tracking-[-0.02em] text-ink">
-              {content.overview.title}
-            </h2>
-            <div className="flex flex-col gap-5">
+            <div className="flex flex-col gap-6">
               {content.overview.features.map((feature) => (
                 <div key={feature.title} className="flex gap-3">
                   <Icon
@@ -98,9 +95,9 @@ export default async function ProductPage({
                     className="mt-0.5 shrink-0 text-primary"
                   />
                   <div>
-                    <h3 className="m-0 mb-1 text-[15px] font-semibold text-ink">
+                    <h2 className="m-0 mb-1 text-[17px] font-semibold text-ink">
                       {feature.title}
-                    </h3>
+                    </h2>
                     <p className="m-0 text-sm leading-[1.6] text-secondary">
                       {feature.body}
                     </p>
@@ -108,6 +105,33 @@ export default async function ProductPage({
                 </div>
               ))}
             </div>
+          </div>
+        </section>
+
+        {/* HOW IT WORKS */}
+        <section className="border-y border-line bg-subtle px-6 sm:px-8 py-14">
+          <div className="mx-auto max-w-[1136px]">
+            <h2 className="m-0 mb-10 text-center text-[clamp(1.75rem,3vw,2.25rem)] font-bold tracking-[-0.02em] text-ink">
+              {content.stepsTitle}
+            </h2>
+            <ol className="m-0 grid list-none gap-5 p-0 sm:grid-cols-2 lg:grid-cols-3">
+              {content.steps.map((step, i) => (
+                <li
+                  key={step.title}
+                  className="rounded-2xl border border-line bg-card p-6 sm:p-8"
+                >
+                  <p className="m-0 mb-4 font-mono text-[12.5px] font-semibold tracking-[0.14em] text-orange-700">
+                    {String(i + 1).padStart(2, "0")}
+                  </p>
+                  <h3 className="m-0 mb-2 text-[19px] font-bold text-ink">
+                    {step.title}
+                  </h3>
+                  <p className="m-0 text-sm leading-[1.7] text-secondary">
+                    {step.body}
+                  </p>
+                </li>
+              ))}
+            </ol>
           </div>
         </section>
 
@@ -148,6 +172,18 @@ export default async function ProductPage({
                     </li>
                   ))}
                 </ul>
+                {plan.cta && (
+                  <div className="mt-auto pt-8">
+                    <Button
+                      href={path(locale, "/contact")}
+                      variant="outline"
+                      size="md"
+                      className="w-full"
+                    >
+                      {plan.cta}
+                    </Button>
+                  </div>
+                )}
               </div>
             ))}
           </div>

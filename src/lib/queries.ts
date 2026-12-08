@@ -117,13 +117,14 @@ export const productPageQuery = groq`
   *[_type == "productPage" && language == $locale][0]{
     "hero": { "title": heroTitle, "lede": heroLede },
     "overview": {
-      "title": overviewTitle,
       "image": overviewImage.asset->url,
       "imageAlt": overviewImage.alt,
       features[]{ icon, title, body }
     },
+    stepsTitle,
+    steps[]{ title, body },
     plansTitle,
-    plans[]{ name, subtitle, description, features },
+    plans[]{ name, subtitle, description, features, cta },
     faqTitle,
     faqs[]{ q, a },
     "closing": { "title": closingTitle, "cta": closingCta }

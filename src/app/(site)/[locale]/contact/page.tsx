@@ -52,8 +52,11 @@ export default async function ContactPage({
             <h1 className="m-0 mb-3 text-[clamp(2rem,3.5vw,2.5rem)] font-bold tracking-[-0.02em] text-ink">
               {t.contact.title}
             </h1>
-            <p className="text-balance m-0 text-[16px] text-secondary">
+            <p className="text-balance m-0 mb-3 text-[18px] font-medium text-ink">
               {t.contact.lede}
+            </p>
+            <p className="text-balance mx-auto my-0 max-w-[680px] text-[16px] leading-[1.7] text-secondary">
+              {t.contact.body}
             </p>
           </div>
 

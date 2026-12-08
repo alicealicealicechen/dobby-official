@@ -40,7 +40,7 @@ export default function Faq({ items }: { items: { q: string; a: string }[] }) {
               }`}
             >
               <div className="min-h-0 overflow-hidden" inert={!open}>
-                <p className="m-0 px-[22px] pb-5 text-sm leading-[1.8] text-secondary">
+                <p className="m-0 whitespace-pre-line px-[22px] pb-5 text-sm leading-[1.8] text-secondary">
                   {item.a}
                 </p>
               </div>

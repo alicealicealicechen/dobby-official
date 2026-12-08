@@ -299,10 +299,11 @@ Eyebrow, Heading, Body and Primary button. **CTA · Secondary links** has a **Go
 Also in page order:
 
 - **Hero** — Heading and Intro
-- **Overview** — Heading plus a product screenshot
+- **Overview** — a product screenshot
 - **Features** — each has an **Icon**, **Heading** and **Body**. Icon is a dropdown (Upload / Lock / Edit / Dual chat / Document); you can only pick from it
-- **Plans** — each has a Plan name, Subtitle, One-line summary, and an **Included** list
-- **FAQ** — question-and-answer pairs, add or remove freely
+- **How it works** — a Heading, then a list of steps, each with a Heading and Body. Numbers (01, 02…) are added automatically, so don't type them
+- **Plans** — each has a Plan name, Subtitle, One-line summary, an **Included** list, and a **Button label**. The button goes to the Contact page; leave the label empty for no button
+- **FAQ** — question-and-answer pairs, add or remove freely. Leave a blank line in an answer to start a new paragraph
 - **Closing** — Heading and Button label
 
 ---

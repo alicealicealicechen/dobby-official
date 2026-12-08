@@ -271,6 +271,12 @@ export const productPlan = {
       of: [{ type: "string" }],
       title: "Included",
     },
+    {
+      name: "cta",
+      type: "string",
+      title: "Button label",
+      description: "Goes to the Contact page. Leave empty for no button.",
+    },
   ],
   preview: { select: { title: "name", subtitle: "subtitle" } },
 };
@@ -363,7 +369,6 @@ export const productPage = {
     language,
     { name: "heroTitle", type: "string", title: "Hero · Heading" },
     { name: "heroLede", type: "text", rows: 3, title: "Hero · Intro" },
-    { name: "overviewTitle", type: "string", title: "Overview · Heading" },
     {
       name: "overviewImage",
       type: "image",
@@ -375,6 +380,14 @@ export const productPage = {
       type: "array",
       of: [{ type: "productFeature" }],
       title: "Features",
+    },
+    { name: "stepsTitle", type: "string", title: "How it works · Heading" },
+    {
+      name: "steps",
+      type: "array",
+      of: [{ type: "homePoint" }],
+      title: "How it works · Steps",
+      description: "Numbered automatically in this order. Leave empty to use the built-in copy.",
     },
     { name: "plansTitle", type: "string", title: "Plans · Heading" },
     { name: "plans", type: "array", of: [{ type: "productPlan" }], title: "Plans" },

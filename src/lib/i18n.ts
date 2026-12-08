@@ -75,7 +75,8 @@ const dictionaries = {
     },
     contact: {
       title: "聯絡我們",
-      lede: "讓我們一起評估，如何在你的環境中安全地導入 AI",
+      lede: "一起探討 Dobby 如何在您的環境中運作",
+      body: "請告訴我們您的 AI 應用情境、現有基礎架構與需求。我們將協助評估技術可行性，並討論在您的環境中可以如何部署。",
       name: "姓名",
       namePlaceholder: "您的姓名",
       email: "Email",
@@ -137,7 +138,8 @@ const dictionaries = {
     },
     contact: {
       title: "Contact us",
-      lede: "Let's work out how to bring AI into your environment safely",
+      lede: "Let's explore how Dobby can work in your environment.",
+      body: "Tell us about your AI use case, current infrastructure, and requirements. We'll help assess the technical fit and discuss what deployment could look like in your environment.",
       name: "Name",
       namePlaceholder: "Your name",
       email: "Email",
